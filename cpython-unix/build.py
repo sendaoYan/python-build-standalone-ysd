@@ -317,6 +317,19 @@ def simple_build(
 
 def materialize_clang(host_platform: str, target_triple: str):
     entry = clang_toolchain(host_platform, target_triple)
+
+    # Allow using a locally built LLVM toolchain instead of downloading the
+    # pinned prebuilt archive. The archive must extract to /tools/llvm.
+    custom_archive = os.environ.get("PYBUILD_LLVM_ARCHIVE")
+    if custom_archive:
+        source_path = pathlib.Path(custom_archive)
+        if not source_path.is_file():
+            raise Exception(
+                "PYBUILD_LLVM_ARCHIVE=%s is not a regular file" % custom_archive
+            )
+        shutil.copyfile(source_path, toolchain_archive_path(entry, host_platform))
+        return
+
     tar_zst = download_entry(entry, DOWNLOADS_PATH)
 
     with zstd.open(tar_zst, "rb") as source:
@@ -870,6 +883,9 @@ def build_cpython(
             env["CPYTHON_LTO"] = "1"
         if "static" in parsed_build_options:
             env["CPYTHON_STATIC"] = "1"
+
+        if extra_configure_flags := os.environ.get("PYBUILD_EXTRA_CONFIGURE_FLAGS"):
+            env["PYBUILD_EXTRA_CONFIGURE_FLAGS"] = extra_configure_flags
 
         # Extract LLVM major version for JIT configuration
         llvm_full_version = DOWNLOADS[clang_toolchain(host_platform, target_triple)][

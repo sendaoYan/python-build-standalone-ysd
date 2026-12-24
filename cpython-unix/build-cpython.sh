@@ -366,6 +366,12 @@ fi
 
 EXTRA_CONFIGURE_FLAGS=
 
+# Allow custom CPython forks to request extra configure options, e.g. the
+# Hygon fork backports --with-tail-call-interp to Python 3.12.
+if [ -n "${PYBUILD_EXTRA_CONFIGURE_FLAGS:-}" ]; then
+    EXTRA_CONFIGURE_FLAGS="${EXTRA_CONFIGURE_FLAGS} ${PYBUILD_EXTRA_CONFIGURE_FLAGS}"
+fi
+
 if [[ "${PYBUILD_PLATFORM}" = macos* ]]; then
     CFLAGS="${CFLAGS} -I${TOOLS_PATH}/deps/include/uuid"
 
