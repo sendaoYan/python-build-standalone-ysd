@@ -595,7 +595,7 @@ fi
 
 if [ -n "${CPYTHON_LTO}" ]; then
     # Defaults to ThinLTO on Python 3.12+ when available, request full LTO.
-    CONFIGURE_FLAGS="${CONFIGURE_FLAGS} --with-lto=full"
+    CONFIGURE_FLAGS="${CONFIGURE_FLAGS} --with-lto=thin"
 fi
 
 # Python 3.11 introduces a --with-build-python to denote the host Python.
