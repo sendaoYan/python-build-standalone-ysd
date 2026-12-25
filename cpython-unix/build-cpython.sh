@@ -538,7 +538,7 @@ if [ -n "${CPYTHON_OPTIMIZED}" ]; then
         # https://github.com/astral-sh/uv/issues/20618
         # The perf trampoline's code is copied at runtime using its start and
         # end markers, so exclude it from BOLT's function optimizations.
-        BOLT_COMMON_FLAGS="-update-debug-sections -skip-funcs=_Py_trampoline_func_.*,RC4_options/1,sha256_update/.*,sha512_update/.*,PyBlake2_blake2b_compress/.*,PyBlake2_blake2s_compress/.*,update_block.*"
+        BOLT_COMMON_FLAGS="-update-debug-sections -skip-funcs=_PyEval_EvalFrameDefault,sre_ucs1_match/1,sre_ucs2_match/1,sre_ucs4_match/1,_Py_trampoline_func_.*,RC4_options/1,sha256_update/.*,sha512_update/.*,PyBlake2_blake2b_compress/.*,PyBlake2_blake2s_compress/.*,update_block.*"
         # LLVM 24 BOLT with -split-strategy=cdsplit can split functions using
         # the tail-calling interpreter (Hygon 3.12 backport) into more than
         # two fragments, tripping the BinaryBasicBlock::isCold() assertion.
