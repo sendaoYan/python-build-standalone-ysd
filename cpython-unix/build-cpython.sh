@@ -551,14 +551,11 @@ if [ -n "${CPYTHON_OPTIMIZED}" ]; then
 -reorder-functions=cdsort \
 -split-functions \
 ${BOLT_SPLIT_STRATEGY_FLAG} \
--icf=safe \
--inline-all \
 -split-eh \
 -reorder-functions-use-hot-size \
 -peepholes=none \
 -jump-tables=aggressive \
 -inline-ap \
--indirect-call-promotion=all \
 -dyno-stats \
 -frame-opt=hot"
     fi
