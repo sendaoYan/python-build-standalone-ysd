@@ -153,7 +153,6 @@ aarch64-unknown-linux-gnu:
     - '--sysroot=/usr/aarch64-linux-gnu'
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-U_FORTIFY_SOURCE'
     - '-D_FORTIFY_SOURCE=2'
     - '-fvisibility=hidden'
@@ -708,7 +707,6 @@ x86_64-unknown-linux-gnu:
     - '--sysroot=/usr/x86_64-linux-gnu'
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-U_FORTIFY_SOURCE'
     - '-D_FORTIFY_SOURCE=2'
     - '-fvisibility=hidden'
@@ -781,7 +779,6 @@ x86_64_v2-unknown-linux-gnu:
     - '--sysroot=/usr/x86_64-linux-gnu'
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-U_FORTIFY_SOURCE'
     - '-D_FORTIFY_SOURCE=2'
     - '-march=x86-64-v2'
@@ -855,7 +852,6 @@ x86_64_v3-unknown-linux-gnu:
     - '--sysroot=/usr/x86_64-linux-gnu'
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-U_FORTIFY_SOURCE'
     - '-D_FORTIFY_SOURCE=2'
     - '-march=x86-64-v3'
@@ -931,7 +927,6 @@ x86_64_v4-unknown-linux-gnu:
     - '--sysroot=/usr/x86_64-linux-gnu'
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-U_FORTIFY_SOURCE'
     - '-D_FORTIFY_SOURCE=2'
     - '-march=x86-64-v4'
@@ -1002,7 +997,6 @@ x86_64-unknown-linux-musl:
   target_cflags:
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-fvisibility=hidden'
     # Enable frame pointers
     - '-fno-omit-frame-pointer'
@@ -1065,7 +1059,6 @@ x86_64_v2-unknown-linux-musl:
   target_cflags:
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-march=x86-64-v2'
     - '-fvisibility=hidden'
     # Enable frame pointers
@@ -1129,7 +1122,6 @@ x86_64_v3-unknown-linux-musl:
   target_cflags:
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-march=x86-64-v3'
     - '-fvisibility=hidden'
     # Enable frame pointers
@@ -1195,7 +1187,6 @@ x86_64_v4-unknown-linux-musl:
   target_cflags:
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-march=x86-64-v4'
     - '-fvisibility=hidden'
     # Enable frame pointers
@@ -1260,7 +1251,6 @@ aarch64-unknown-linux-musl:
   target_cflags:
     # Hardening
     - '-fstack-protector'
-    - '-fstack-clash-protection'
     - '-fvisibility=hidden'
     # Enable frame pointers
     - '-fno-omit-frame-pointer'
