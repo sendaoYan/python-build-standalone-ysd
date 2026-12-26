@@ -419,7 +419,9 @@ CONFIGURE_FLAGS="
     ${EXTRA_CONFIGURE_FLAGS}"
 
 # CPython 3.16 always uses the system libmpdec.
-if [ -n "${PYTHON_MEETS_MAXIMUM_VERSION_3_15}" ]; then
+# For hpython 3.12 use the bundled mpdecimal 2.5.1 instead: the newer system
+# mpdecimal 4.0.0 regresses Decimal-heavy benchmarks (telco) by ~8%.
+if [ -n "${PYTHON_MEETS_MAXIMUM_VERSION_3_15}" ] && [ "${PYTHON_MAJMIN_VERSION}" != "3.12" ]; then
     CONFIGURE_FLAGS="${CONFIGURE_FLAGS} --with-system-libmpdec"
 fi
 
